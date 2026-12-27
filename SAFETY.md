@@ -74,3 +74,22 @@ documentation.
 
 Changes that add write capability should include tests or examples that prove
 the write is gated behind explicit approval.
+
+## How this repository implements the safety model (0.1.0)
+
+The sections above are the project's safety policy. The starter kit implements
+them as follows:
+
+| Policy expectation | Implementation |
+| ------------------ | -------------- |
+| Read-only defaults for documents, records, tickets | `redact_text` and `redact_obj` return new values; `AuditLog` only appends; the CLI reads inputs and prints JSON unless `--out` is passed |
+| Explicit approval before edits, uploads, comments, PRs | `ReviewGate` tracks each planned action and output hash; `approve` needs a named reviewer and, by default, a different person from the submitter (`self_approval` error) |
+| Specific approvals | Each review item binds `action`, `target`, and `payload_sha256`; a new output needs a new item or a `resubmit` cycle; approval is terminal |
+| Audit logs for tool calls and generated outputs | `AuditLog.record`/`append` writes hash-chained JSONL; `review submit` and `review transition` can mirror events with `--log`; payloads are referenced by SHA-256, not copied |
+| Approval decisions, approver, timestamps | Every review item keeps a `history` of `event`, `from`, `to`, `actor`, `reason`, `timestamp`; reject/request_changes require a reason |
+| Sensitive data boundaries | Redaction helper for emails, UK identifiers, cards, IBANs and tokens; logs store hashes; no network calls; local files only |
+| Minimise access and quiet fallbacks | Errors are structured (`invalid_submission`, `self_approval`, `invalid_transition`, `reason_required`, `unknown_review`) with no silent state change |
+
+Maintainers: add a test for each new transition or redaction rule, including an
+invalid-input case, and keep audit events free of raw sensitive payloads.
+

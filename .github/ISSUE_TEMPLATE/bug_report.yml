@@ -1,0 +1,29 @@
+name: Bug report
+description: Something is wrong or crashes
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command, the output, and what you expected.
+      placeholder: |
+        $ python -m agentic_compliance_kit ...
+        expected: ...
+        actual: ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: "0.1.0 or commit SHA"
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12"
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal non-confidential example
+      description: Do not paste client documents or personal data.
