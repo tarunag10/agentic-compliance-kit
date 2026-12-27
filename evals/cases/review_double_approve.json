@@ -1,0 +1,17 @@
+{
+  "name": "review_approve_twice_is_invalid_transition",
+  "kind": "review_flow",
+  "steps": [
+    {
+      "op": "submit",
+      "id": "R-1",
+      "action": "send_letter",
+      "target": "matter-1/letter.txt",
+      "payload_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "submitted_by": "agent"
+    },
+    {"op": "transition", "id": "R-1", "event": "approve", "actor": "reviewer-1"},
+    {"op": "transition", "id": "R-1", "event": "approve", "actor": "reviewer-2"}
+  ],
+  "expect": {"ok": false, "error": {"code": "invalid_transition"}}
+}

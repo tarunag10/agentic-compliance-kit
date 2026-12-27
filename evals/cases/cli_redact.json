@@ -1,0 +1,12 @@
+{
+  "name": "cli_redact_outputs_placeholder_and_counts",
+  "kind": "cli",
+  "args": ["redact", "--text", "Email jane@example.com"],
+  "expect_exit": 0,
+  "expect_json": {
+    "ok": true,
+    "total": 1,
+    "redacted": "Email [EMAIL_REDACTED]",
+    "counts": {"EMAIL": 1}
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "redact_non_string_is_invalid_input",
+  "kind": "redact",
+  "text": 123,
+  "expect": {"ok": false, "error": {"code": "invalid_input"}}
+}

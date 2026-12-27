@@ -1,0 +1,24 @@
+name: Feature request
+description: Propose a concrete improvement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What legal-ops workflow is awkward today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Keep it local-first, read-only by default, stdlib only.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: The proposal keeps read-only defaults and adds no hidden network calls
+        - label: Outputs can still carry the "not legal advice" notice
