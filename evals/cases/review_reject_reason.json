@@ -1,0 +1,16 @@
+{
+  "name": "review_reject_requires_reason",
+  "kind": "review_flow",
+  "steps": [
+    {
+      "op": "submit",
+      "id": "R-1",
+      "action": "send_letter",
+      "target": "matter-1/letter.txt",
+      "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "submitted_by": "agent"
+    },
+    {"op": "transition", "id": "R-1", "event": "reject", "actor": "reviewer", "reason": "  "}
+  ],
+  "expect": {"ok": false, "error": {"code": "reason_required"}}
+}

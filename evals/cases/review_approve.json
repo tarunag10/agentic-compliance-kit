@@ -1,0 +1,21 @@
+{
+  "name": "review_approve_after_human_review",
+  "kind": "review_flow",
+  "steps": [
+    {
+      "op": "submit",
+      "id": "R-1",
+      "action": "send_letter",
+      "target": "matter-1/letter.txt",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "submitted_by": "agent"
+    },
+    {"op": "transition", "id": "R-1", "event": "approve", "actor": "reviewer", "reason": "checked"}
+  ],
+  "expect": {
+    "ok": true,
+    "item": {"state": "approved", "history": {"$len": 2}},
+    "audit": {"seq": 2},
+    "audit_verify": {"ok": true, "entries": 2}
+  }
+}

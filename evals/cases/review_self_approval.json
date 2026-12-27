@@ -1,0 +1,20 @@
+{
+  "name": "review_self_approval_rejected_by_default",
+  "kind": "review_flow",
+  "steps": [
+    {
+      "op": "submit",
+      "id": "R-1",
+      "action": "send_letter",
+      "target": "matter-1/letter.txt",
+      "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "submitted_by": "agent"
+    },
+    {"op": "transition", "id": "R-1", "event": "approve", "actor": "agent"}
+  ],
+  "expect": {
+    "ok": false,
+    "error": {"code": "self_approval"},
+    "audit_verify": {"ok": true, "entries": 1}
+  }
+}

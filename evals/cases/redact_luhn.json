@@ -1,0 +1,6 @@
+{
+  "name": "redact_card_ignores_bad_luhn",
+  "kind": "redact",
+  "text": "Reference 4111 1111 1111 1112.",
+  "expect": {"ok": true, "total": 0, "counts": {}, "redacted": "Reference 4111 1111 1111 1112."}
+}

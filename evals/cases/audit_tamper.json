@@ -1,0 +1,5 @@
+{
+  "name": "audit_tamper_detected_at_second_entry",
+  "kind": "audit_tamper",
+  "expect": {"ok": false, "entries": 2, "broken_at": 2, "reason": {"$contains": "hash mismatch"}}
+}

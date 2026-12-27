@@ -1,0 +1,13 @@
+{
+  "name": "redact_email_postcode_and_card",
+  "kind": "redact",
+  "text": "Contact jane@example.com at SW1A 1AA; card 4111 1111 1111 1111.",
+  "expect": {
+    "ok": true,
+    "counts": {"EMAIL": 1, "POSTCODE": 1, "CARD": 1},
+    "total": 3,
+    "redacted": {
+      "$contains": "Contact [EMAIL_REDACTED] at [POSTCODE_REDACTED]; card [CARD_REDACTED]."
+    }
+  }
+}

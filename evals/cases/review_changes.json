@@ -1,0 +1,22 @@
+{
+  "name": "review_request_changes_then_approve",
+  "kind": "review_flow",
+  "steps": [
+    {
+      "op": "submit",
+      "id": "R-1",
+      "action": "send_letter",
+      "target": "matter-1/letter.txt",
+      "payload_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "submitted_by": "agent"
+    },
+    {"op": "transition", "id": "R-1", "event": "request_changes", "actor": "reviewer", "reason": "fix date"},
+    {"op": "transition", "id": "R-1", "event": "resubmit", "actor": "agent"},
+    {"op": "transition", "id": "R-1", "event": "approve", "actor": "reviewer"}
+  ],
+  "expect": {
+    "ok": true,
+    "item": {"state": "approved", "history": {"$len": 4}},
+    "audit_verify": {"ok": true, "entries": 4}
+  }
+}
